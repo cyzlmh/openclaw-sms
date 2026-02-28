@@ -1,0 +1,71 @@
+{
+  "name": "@cyzlmh/openclaw-sms",
+  "version": "0.1.0",
+  "description": "OpenClaw SMS channel plugin with Aliyun and Tencent Cloud providers",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "openclaw",
+    "plugin",
+    "sms",
+    "aliyun",
+    "tencent-cloud",
+    "channel"
+  ],
+  "author": "cyzlmh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cyzlmh/openclaw-sms.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cyzlmh/openclaw-sms/issues"
+  },
+  "homepage": "https://github.com/cyzlmh/openclaw-sms#readme",
+  "scripts": {
+    "build": "tsup index.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run test",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.2.26"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "openclaw": "^2026.2.26",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "channel": {
+      "id": "sms",
+      "label": "SMS",
+      "selectionLabel": "SMS (Aliyun/Tencent)",
+      "docsPath": "https://github.com/cyzlmh/openclaw-sms#readme",
+      "docsLabel": "openclaw-sms",
+      "blurb": "Mainland-friendly outbound SMS via Aliyun or Tencent Cloud.",
+      "order": 110,
+      "quickstartAllowFrom": false
+    },
+    "install": {
+      "npmSpec": "@cyzlmh/openclaw-sms",
+      "defaultChoice": "npm"
+    }
+  }
+}
